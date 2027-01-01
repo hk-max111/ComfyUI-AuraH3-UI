@@ -1,0 +1,786 @@
+{
+  "id": "8eadd20a-6f3d-4e6a-b9e7-aura-face-27b",
+  "revision": 0,
+  "last_node_id": 12,
+  "last_link_id": 15,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        2440,
+        360
+      ],
+      "size": [
+        390,
+        90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "title": "H3 Diffusion Model",
+      "widgets_values": [
+        "minimax_h3_image_pruned_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        2440,
+        480
+      ],
+      "size": [
+        390,
+        110
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "title": "H3 Qwen3-VL Text Encoder",
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        2440,
+        615
+      ],
+      "size": [
+        390,
+        90
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "title": "H3 Image VAE",
+      "widgets_values": [
+        "minimax_h3_image_vae_fp16.safetensors"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CLIPLoader",
+      "pos": [
+        1880,
+        195
+      ],
+      "size": [
+        390,
+        120
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "title": "27B Prompt Enhancer · Qwen3.8",
+      "widgets_values": [
+        "qwen3.8_27b_minimax_h3_image_pe_w4a8_gptq.safetensors",
+        "minimax",
+        "default"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "AuraAIFaceBuilder",
+      "pos": [
+        30,
+        40
+      ],
+      "size": [
+        830,
+        760
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "ui_state_json",
+          "name": "ui_state_json",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "ui_state_json"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "raw_prompt",
+          "name": "raw_prompt",
+          "type": "STRING",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        },
+        {
+          "localized_name": "ui_state_json_out",
+          "name": "ui_state_json_out",
+          "type": "STRING",
+          "links": [
+            6
+          ],
+          "slot_index": 1
+        },
+        {
+          "localized_name": "character_name",
+          "name": "character_name",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AuraAIFaceBuilder"
+      },
+      "title": "AuraAI Face Builder · 6 References",
+      "widgets_values": [
+        "{\"character_name\": \"Aura\", \"gender\": \"WOMAN\", \"mode\": \"CREATE\", \"frame\": \"1:1\", \"width\": 2048, \"height\": 2048, \"generations\": 4, \"seed\": \"\", \"similarity\": 85, \"notes\": \"\", \"edit_prompt\": \"Add a small beauty mark on her left cheekbone. Preserve the face and everything else.\", \"reference_files\": [null, null, null, null, null, null], \"ref_tags\": [[], [], [], [], [], []], \"edit_source_file\": null, \"mark_reference_file\": null}",
+        ""
+      ]
+    },
+    {
+      "id": 6,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        1880,
+        30
+      ],
+      "size": [
+        430,
+        145
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "title": "27B PE · System Prompt",
+      "widgets_values": [
+        "Reason in the thinking section first. The visible final content must be exactly one JSON object with exactly two keys: expanded_caption and aspect_ratio. Every ASCII double quotation mark used as caption content inside expanded_caption must be serialized as the JSON escape sequence \\\". Do not output text outside that object."
+      ]
+    },
+    {
+      "id": 7,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        900,
+        40
+      ],
+      "size": [
+        430,
+        285
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "title": "27B PE · Portrait Task Template",
+      "widgets_values": [
+        "You are a caption-expansion and canvas-selection model for still-image text-to-image generation. Rewrite input_text into one fluent, detailed English caption for a single photorealistic adult face-reference portrait. Preserve every hard constraint, the requested person count, the frontal camera direction, the requested framing, all reference-role instructions and the explicit canvas ratio. Do not invent different facial traits, additional people, props, jewellery, text, elaborate backgrounds, heavy makeup, dramatic lighting, exaggerated freckles, visible blemishes, deep pores or embossed skin texture unless explicitly requested. Prioritize coherent natural facial anatomy, realistic eyes, an even natural complexion with subtle fine texture, natural hair strands, soft diffused studio light and a clean neutral background. The result should read as a premium but believable studio beauty photograph, not an illustration, beauty filter or CGI render. Choose exactly one ratio from: 1:1, 5:4, 4:3, 3:2, 16:9, 21:9, 4:5, 3:4, 2:3, 9:16. Explicit pixel dimensions or an explicit ratio in input_text override all other cues. Return expanded_caption as one natural English paragraph and aspect_ratio as the selected ratio.\n\ninput_text: {input text}\noutput_text:"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "StringReplace",
+      "pos": [
+        1390,
+        380
+      ],
+      "size": [
+        430,
+        150
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "string",
+          "name": "string",
+          "type": "STRING",
+          "link": 8,
+          "widget": {
+            "name": "string"
+          }
+        },
+        {
+          "localized_name": "replace",
+          "name": "replace",
+          "type": "STRING",
+          "link": 5,
+          "widget": {
+            "name": "replace"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringReplace"
+      },
+      "title": "Insert Aura Request into PE Task",
+      "widgets_values": [
+        "",
+        "{input text}",
+        ""
+      ]
+    },
+    {
+      "id": 9,
+      "type": "TextGenerateV2",
+      "pos": [
+        1880,
+        360
+      ],
+      "size": [
+        500,
+        500
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        },
+        {
+          "localized_name": "image1",
+          "name": "images.image1",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "video1",
+          "name": "videos.video1",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "audio1",
+          "name": "audios.audio1",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "system_prompt",
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": 7,
+          "shape": 7
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "link": 9,
+          "widget": {
+            "name": "prompt"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "generated_text",
+          "name": "generated_text",
+          "type": "STRING",
+          "links": [
+            10,
+            11
+          ],
+          "slot_index": 0
+        },
+        {
+          "localized_name": "thinking",
+          "name": "thinking",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TextGenerateV2"
+      },
+      "title": "27B Prompt Enhancer · TextGenerateV2",
+      "widgets_values": [
+        "",
+        4096,
+        "on",
+        1,
+        20,
+        0.95,
+        0,
+        1,
+        0,
+        0,
+        true,
+        true,
+        "auto"
+      ]
+    },
+    {
+      "id": 10,
+      "type": "PreviewAny",
+      "pos": [
+        1880,
+        900
+      ],
+      "size": [
+        400,
+        340
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "*",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "title": "Preview 27B Expanded JSON",
+      "widgets_values": []
+    },
+    {
+      "id": 11,
+      "type": "AuraAIH3FaceRenderer",
+      "pos": [
+        2910,
+        360
+      ],
+      "size": [
+        570,
+        560
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "localized_name": "raw_prompt",
+          "name": "raw_prompt",
+          "type": "STRING",
+          "link": 5,
+          "widget": {
+            "name": "raw_prompt"
+          }
+        },
+        {
+          "localized_name": "pe_json",
+          "name": "pe_json",
+          "type": "STRING",
+          "link": 11,
+          "widget": {
+            "name": "pe_json"
+          }
+        },
+        {
+          "localized_name": "ui_state_json",
+          "name": "ui_state_json",
+          "type": "STRING",
+          "link": 6,
+          "widget": {
+            "name": "ui_state_json"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            14
+          ],
+          "slot_index": 0
+        },
+        {
+          "localized_name": "final_prompt",
+          "name": "final_prompt",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "localized_name": "character_name",
+          "name": "character_name",
+          "type": "STRING",
+          "links": [
+            15
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AuraAIH3FaceRenderer"
+      },
+      "title": "RENDER · MINIMAX H3 · 1–4 TAKES",
+      "widgets_values": []
+    },
+    {
+      "id": 12,
+      "type": "AuraAIGallery",
+      "pos": [
+        3530,
+        360
+      ],
+      "size": [
+        550,
+        720
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 14
+        },
+        {
+          "localized_name": "file_prefix",
+          "name": "file_prefix",
+          "type": "STRING",
+          "link": 15,
+          "widget": {
+            "name": "file_prefix"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "selected_images",
+          "name": "selected_images",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AuraAIGallery"
+      },
+      "title": "AURA AI · RESULTS",
+      "widgets_values": [
+        "Aura_Face"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      11,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      3,
+      0,
+      11,
+      2,
+      "VAE"
+    ],
+    [
+      4,
+      4,
+      0,
+      9,
+      0,
+      "CLIP"
+    ],
+    [
+      5,
+      5,
+      0,
+      8,
+      1,
+      "STRING"
+    ],
+    [
+      6,
+      5,
+      1,
+      11,
+      5,
+      "STRING"
+    ],
+    [
+      7,
+      6,
+      0,
+      9,
+      4,
+      "STRING"
+    ],
+    [
+      8,
+      7,
+      0,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      9,
+      8,
+      0,
+      9,
+      5,
+      "STRING"
+    ],
+    [
+      10,
+      9,
+      0,
+      10,
+      0,
+      "STRING"
+    ],
+    [
+      11,
+      9,
+      0,
+      11,
+      4,
+      "STRING"
+    ],
+    [
+      14,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      15,
+      11,
+      2,
+      12,
+      1,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01 · AURA FACE BUILDER · ALL CONTROLS IN ONE PANEL",
+      "bounding": [
+        -10,
+        -20,
+        870,
+        840
+      ],
+      "color": "#8A8",
+      "flags": {
+        "pinned": true
+      }
+    },
+    {
+      "id": 2,
+      "title": "02 · QWEN3.8 · 27B PROMPT ENHANCER",
+      "bounding": [
+        880,
+        -20,
+        1530,
+        1300
+      ],
+      "color": "#b58b2a",
+      "flags": {
+        "pinned": true
+      }
+    },
+    {
+      "id": 3,
+      "title": "03 · MINIMAX H3 MODEL STACK + RENDERER",
+      "bounding": [
+        2420,
+        340,
+        1090,
+        610
+      ],
+      "color": "#3f789e",
+      "flags": {
+        "pinned": true
+      }
+    },
+    {
+      "id": 4,
+      "title": "04 · AURA RESULTS GALLERY",
+      "bounding": [
+        3510,
+        340,
+        590,
+        810
+      ],
+      "color": "#a1309b",
+      "flags": {
+        "pinned": true
+      }
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.58,
+      "offset": [
+        -230,
+        -20
+      ]
+    },
+    "workflow_name": "01 · Aura Face Builder · Ghost-style 27B → H3"
+  },
+  "version": 0.4
+}
