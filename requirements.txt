@@ -1,0 +1,3 @@
+# Aura uses the Python environment bundled with ComfyUI.
+# Do not install a separate torch build from this file.
+# ComfyUI already supplies torch, numpy, Pillow and its internal runtime modules.

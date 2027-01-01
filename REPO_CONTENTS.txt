@@ -1,0 +1,8 @@
+Aura H3 GitHub repository starter
+
+Custom node extension: __init__.py, nodes.py, web/aura_ui.js
+Workflows: workflows/01..04_Aura_*.json
+Documentation: docs/
+Kaggle workflow installer: scripts/install_kaggle.py
+
+Model files, generated images, personal references, and credentials are deliberately excluded.

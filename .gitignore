@@ -1,0 +1,39 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*token*
+*secret*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# ComfyUI model weights and generated/user data
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+models/
+input/
+output/
+temp/
+user/
+
+# Editor and OS files
+.vscode/
+.idea/
