@@ -9,7 +9,7 @@
       "type": "UNETLoader",
       "pos": [
         2440,
-        360
+        940
       ],
       "size": [
         390,
@@ -44,7 +44,7 @@
       "type": "CLIPLoader",
       "pos": [
         2440,
-        480
+        940
       ],
       "size": [
         390,
@@ -80,7 +80,7 @@
       "type": "VAELoader",
       "pos": [
         2440,
-        615
+        940
       ],
       "size": [
         390,
@@ -114,7 +114,7 @@
       "type": "CLIPLoader",
       "pos": [
         1880,
-        195
+        940
       ],
       "size": [
         390,
@@ -153,8 +153,8 @@
         40
       ],
       "size": [
-        830,
-        760
+        1240,
+        820
       ],
       "flags": {},
       "order": 4,
@@ -211,7 +211,7 @@
       "type": "PrimitiveStringMultiline",
       "pos": [
         1880,
-        30
+        940
       ],
       "size": [
         430,
@@ -245,7 +245,7 @@
       "type": "PrimitiveStringMultiline",
       "pos": [
         900,
-        40
+        940
       ],
       "size": [
         430,
@@ -279,7 +279,7 @@
       "type": "StringReplace",
       "pos": [
         1390,
-        380
+        940
       ],
       "size": [
         430,
@@ -334,7 +334,7 @@
       "type": "TextGenerateV2",
       "pos": [
         1880,
-        360
+        940
       ],
       "size": [
         500,
@@ -432,7 +432,7 @@
       "type": "PreviewAny",
       "pos": [
         1880,
-        900
+        940
       ],
       "size": [
         400,
@@ -469,7 +469,7 @@
       "type": "AuraAIH3FaceRenderer",
       "pos": [
         2910,
-        360
+        940
       ],
       "size": [
         570,
@@ -562,11 +562,11 @@
       "id": 12,
       "type": "AuraAIGallery",
       "pos": [
-        3530,
-        360
+        1310,
+        40
       ],
       "size": [
-        550,
+        620,
         720
       ],
       "flags": {},
@@ -718,10 +718,10 @@
       "id": 1,
       "title": "01 · AURA FACE BUILDER · ALL CONTROLS IN ONE PANEL",
       "bounding": [
-        -10,
-        -20,
-        870,
-        840
+        10,
+        10,
+        1280,
+        870
       ],
       "color": "#8A8",
       "flags": {
@@ -732,8 +732,8 @@
       "id": 2,
       "title": "02 · QWEN3.8 · 27B PROMPT ENHANCER",
       "bounding": [
-        880,
-        -20,
+        870,
+        900,
         1530,
         1300
       ],
@@ -746,10 +746,10 @@
       "id": 3,
       "title": "03 · MINIMAX H3 MODEL STACK + RENDERER",
       "bounding": [
-        2420,
-        340,
+        2410,
+        900,
         1090,
-        610
+        650
       ],
       "color": "#3f789e",
       "flags": {
@@ -760,10 +760,10 @@
       "id": 4,
       "title": "04 · AURA RESULTS GALLERY",
       "bounding": [
-        3510,
-        340,
-        590,
-        810
+        1290,
+        10,
+        660,
+        770
       ],
       "color": "#a1309b",
       "flags": {
