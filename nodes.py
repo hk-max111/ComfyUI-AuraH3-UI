@@ -456,10 +456,15 @@ class AuraAIH3FaceRenderer:
                 denoise=self.H3_DENOISE,
             )[0]
             decoded = vae.decode(sampled["samples"])
+            # MiniMax H3's image VAE may return a video-style 5D tensor
+            # [B, T, H, W, C] with T=1 for a still image. Remove only that
+            # singleton temporal dimension before passing IMAGE to ComfyUI.
+            if decoded.ndim == 5 and decoded.shape[1] == 1:
+                decoded = decoded.squeeze(1)
             if decoded.ndim == 3:
                 decoded = decoded.unsqueeze(0)
-            if decoded.ndim != 4 or decoded.shape[0] != 1:
-                raise RuntimeError(f"H3 must decode one image per sample; received {tuple(decoded.shape)}")
+            if decoded.ndim != 4 or decoded.shape[0] != 1 or decoded.shape[-1] not in (1, 3, 4):
+                raise RuntimeError(f"H3 must decode one image per sample as [1,H,W,C]; received {tuple(decoded.shape)}")
             results.append(decoded.detach().to(device="cpu", dtype=torch.float32).contiguous())
         return (torch.cat(results, dim=0), prompt, char_name)
 
